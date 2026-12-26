@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
+  ArrowLeft,
   ArrowRight,
   BarChart3,
   CheckCircle,
@@ -115,18 +116,30 @@ export default function InterviewSetup() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center px-3 py-6 sm:p-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-5xl"
       >
+        <div className="mb-4">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate('/dashboard')}
+            className="text-white/80 hover:text-white hover:bg-white/10"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Dashboard
+          </Button>
+        </div>
+
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-3">
+        <div className="text-center mb-6 sm:mb-10">
+          <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-2 sm:mb-3">
             Interview Setup
           </h1>
-          <p className="text-white/70 text-lg">Customize your interview experience</p>
+          <p className="text-white/70 text-base sm:text-lg">Customize your interview experience</p>
         </div>
 
         {error && (
@@ -142,13 +155,13 @@ export default function InterviewSetup() {
         {/* Step 1: Resume */}
         {step === 'resume' && (
           <Card className="bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-            <CardHeader>
-              <CardTitle className="text-white text-2xl">Step 1: Resume (Optional)</CardTitle>
+            <CardHeader className="p-4 sm:p-6">
+              <CardTitle className="text-white text-xl sm:text-2xl">Step 1: Resume (Optional)</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0 space-y-6">
               {!resumeId ? (
                 <>
-                  <div className="border-2 border-dashed border-white/30 rounded-xl p-12 text-center hover:border-white/50 transition-colors">
+                  <div className="border-2 border-dashed border-white/30 rounded-xl p-6 sm:p-12 text-center hover:border-white/50 transition-colors">
                     <input
                       type="file"
                       accept=".pdf,.doc,.docx"
@@ -215,29 +228,28 @@ export default function InterviewSetup() {
           </Card>
         )}
 
-        {/* Step 2: Role Selection */}
         {/* Step 2: Job Role Selection */}
         {step === 'jobRole' && (
           <Card className="bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-            <CardHeader>
-              <CardTitle className="text-white text-2xl">Step 2: Job Role</CardTitle>
+            <CardHeader className="p-4 sm:p-6">
+              <CardTitle className="text-white text-xl sm:text-2xl">Step 2: Job Role</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {jobRoles.map((role) => (
                   <motion.div
                     key={role.id}
                     whileHover={{ scale: 1.02 }}
                     onClick={() => setSelectedJobRole(role.id)}
-                    className={`p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                    className={`p-4 rounded-xl border-2 transition-all cursor-pointer min-w-0 ${
                       selectedJobRole === role.id
                         ? 'bg-blue-500/20 border-blue-400/80 shadow-lg shadow-blue-500/20'
                         : 'bg-white/5 border-white/20 hover:border-white/40'
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="text-cyan-300">{role.icon}</div>
-                      <div className="flex-1">
+                      <div className="text-cyan-300 shrink-0">{role.icon}</div>
+                      <div className="flex-1 min-w-0">
                         <h3 className="text-white font-semibold text-sm">{role.label}</h3>
                         <p className="text-white/60 text-xs">{role.description}</p>
                       </div>
@@ -259,32 +271,32 @@ export default function InterviewSetup() {
         {/* Step 3: Interview Type Selection */}
         {step === 'interviewType' && (
           <Card className="bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-            <CardHeader>
-              <CardTitle className="text-white text-2xl">Step 3: Interview Type</CardTitle>
+            <CardHeader className="p-4 sm:p-6">
+              <CardTitle className="text-white text-xl sm:text-2xl">Step 3: Interview Type</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid gap-4">
+            <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0 space-y-6">
+              <div className="grid gap-3 sm:gap-4">
                 {interviewTypes.map((type) => (
                   <motion.div
                     key={type.id}
                     whileHover={{ scale: 1.02 }}
                     onClick={() => setSelectedInterviewType(type.id)}
-                    className={`p-6 rounded-xl border-2 transition-all cursor-pointer ${
+                    className={`p-4 sm:p-6 rounded-xl border-2 transition-all cursor-pointer ${
                       selectedInterviewType === type.id
                         ? 'bg-cyan-500/20 border-cyan-400/80 shadow-lg shadow-cyan-500/20'
                         : 'bg-white/5 border-white/20 hover:border-white/40'
                     }`}
                   >
-                    <div className="flex items-start justify-between">
-                      <div className="flex gap-4">
-                        <div className="text-cyan-300">{type.icon}</div>
-                        <div>
-                          <h3 className="text-white font-semibold text-lg">{type.label}</h3>
-                          <p className="text-white/60 text-sm">{type.description}</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex gap-3 sm:gap-4 min-w-0">
+                        <div className="text-cyan-300 shrink-0">{type.icon}</div>
+                        <div className="min-w-0">
+                          <h3 className="text-white font-semibold text-base sm:text-lg">{type.label}</h3>
+                          <p className="text-white/60 text-xs sm:text-sm">{type.description}</p>
                         </div>
                       </div>
                       {selectedInterviewType === type.id && (
-                        <Badge className="bg-cyan-400 text-slate-900">Selected</Badge>
+                        <Badge className="bg-cyan-400 text-slate-900 shrink-0">Selected</Badge>
                       )}
                     </div>
                   </motion.div>
@@ -304,23 +316,23 @@ export default function InterviewSetup() {
         {/* Step 4: Difficulty Selection */}
         {step === 'difficulty' && (
           <Card className="bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-            <CardHeader>
-              <CardTitle className="text-white text-2xl">Step 4: Difficulty Level</CardTitle>
+            <CardHeader className="p-4 sm:p-6">
+              <CardTitle className="text-white text-xl sm:text-2xl">Step 4: Difficulty Level</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-3 gap-4">
+            <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 {difficulties.map((diff) => (
                   <motion.div
                     key={diff.id}
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.03 }}
                     onClick={() => setSelectedDifficulty(diff.id as Difficulty)}
-                    className={`p-6 rounded-xl border-2 transition-all cursor-pointer text-center ${
+                    className={`p-4 sm:p-6 rounded-xl border-2 transition-all cursor-pointer text-center ${
                       selectedDifficulty === diff.id
                         ? 'bg-purple-500/20 border-purple-400/80'
                         : 'bg-white/5 border-white/20 hover:border-white/40'
                     }`}
                   >
-                    <Zap className={`w-8 h-8 mx-auto mb-3 ${
+                    <Zap className={`w-7 h-7 sm:w-8 sm:h-8 mx-auto mb-2 sm:mb-3 ${
                       diff.id === 'easy' ? 'text-yellow-400' :
                       diff.id === 'medium' ? 'text-orange-400' :
                       'text-red-400'
@@ -344,10 +356,10 @@ export default function InterviewSetup() {
         {/* Step 5: Confirmation */}
         {step === 'confirm' && (
           <Card className="bg-white/10 backdrop-blur-xl border-white/20 shadow-2xl">
-            <CardHeader>
-              <CardTitle className="text-white text-2xl">Ready to Start?</CardTitle>
+            <CardHeader className="p-4 sm:p-6">
+              <CardTitle className="text-white text-xl sm:text-2xl">Ready to Start?</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0 space-y-6">
               <div className="space-y-4">
                 <div className="p-4 bg-white/5 rounded-lg border border-white/20">
                   <p className="text-white/60 text-sm mb-1">Job Role</p>

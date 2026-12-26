@@ -97,7 +97,7 @@ export default function VideoLibrary() {
 
   if (selectedVideo) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-6">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 p-4 sm:p-6">
         <motion.button
           onClick={() => setSelectedVideo(null)}
           initial={{ opacity: 0, x: -20 }}
@@ -168,19 +168,31 @@ export default function VideoLibrary() {
         animate={{ y: 0 }}
         className="bg-black/20 backdrop-blur-md border-b border-white/10 sticky top-0 z-40"
       >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <Video className="w-8 h-8 text-cyan-400" />
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <Video className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-400 shrink-0" />
+            <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent truncate">
               Video Library
             </h1>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle />
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/dashboard')}
+              className="text-white/80 hover:text-white hover:bg-white/10"
+            >
+              <ArrowLeft className="mr-1 sm:mr-2 h-4 w-4" />
+              <span className="hidden sm:inline">Back to Dashboard</span>
+              <span className="sm:hidden">Dashboard</span>
+            </Button>
+          </div>
         </div>
       </motion.header>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {loading ? (
           <div className="flex items-center justify-center py-20">
             <div className="text-center">

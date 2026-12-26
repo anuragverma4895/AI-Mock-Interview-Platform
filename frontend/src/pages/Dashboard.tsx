@@ -159,67 +159,67 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950">
-      <div className="flex">
+      <div className="flex flex-col md:flex-row min-h-screen">
         {/* Sidebar */}
         <Sidebar
           isCollapsed={sidebarCollapsed}
           onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
         >
           <SidebarItem icon={<Home />} isActive={true}>
-            {!sidebarCollapsed && "Dashboard"}
+            Dashboard
           </SidebarItem>
           <SidebarItem icon={<Play />} onClick={() => navigate('/interview')}>
-            {!sidebarCollapsed && "Start Interview"}
+            Start Interview
           </SidebarItem>
           <SidebarItem icon={<Code2 />} onClick={() => navigate('/coding')}>
-            {!sidebarCollapsed && "Coding Practice"}
+            Coding Practice
           </SidebarItem>
           <SidebarItem icon={<FileText />} onClick={() => navigate('/resume')}>
-            {!sidebarCollapsed && "Resume Analysis"}
+            Resume Analysis
           </SidebarItem>
           <SidebarItem icon={<TrendingUp />} onClick={() => navigate('/analytics')}>
-            {!sidebarCollapsed && "Analytics"}
+            Analytics
           </SidebarItem>
           <SidebarItem icon={<Users />} onClick={() => navigate('/profile')}>
-            {!sidebarCollapsed && "Profile"}
+            Profile
           </SidebarItem>
           <SidebarItem icon={<Settings />} onClick={() => navigate('/settings')}>
-            {!sidebarCollapsed && "Settings"}
+            Settings
           </SidebarItem>
         </Sidebar>
 
         {/* Main Content */}
-        <div className="flex-1 transition-all duration-300">
+        <div className="flex-1 min-w-0 transition-all duration-300">
           {/* Header */}
           <motion.header
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 p-6"
+            className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 p-4 sm:p-6"
           >
-            <div className="flex justify-between items-center">
-              <div>
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+            <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
+              <div className="min-w-0">
+                <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
                   Welcome back, Developer
                 </h1>
-                <p className="text-slate-600 dark:text-slate-300 mt-1">
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1">
                   {user?.name ? `Ready for your next practice round, ${user.name}?` : 'Ready for your next practice round?'}
                 </p>
               </div>
-              <div className="flex items-center gap-3">
-                <ThemeToggle />
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <ThemeToggle className="hidden md:inline-flex" />
                 <Button
                   onClick={() => navigate('/coding')}
                   variant="outline"
-                  className="border-indigo-200 text-indigo-700 hover:bg-indigo-50 dark:border-indigo-800 dark:text-indigo-300"
+                  className="flex-1 sm:flex-none border-indigo-200 text-indigo-700 hover:bg-indigo-50 dark:border-indigo-800 dark:text-indigo-300"
                 >
-                  <Code2 className="mr-2 h-4 w-4" />
+                  <Code2 className="mr-2 h-4 w-4 shrink-0" />
                   Coding Practice
                 </Button>
                 <Button
                   onClick={() => navigate('/interview')}
-                  className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-lg shadow-indigo-500/25"
+                  className="flex-1 sm:flex-none bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-lg shadow-indigo-500/25"
                 >
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 h-4 w-4 shrink-0" />
                   Start New Interview
                 </Button>
               </div>
@@ -227,13 +227,13 @@ export default function Dashboard() {
           </motion.header>
 
           {/* Content */}
-          <main className="p-6 space-y-6">
+          <main className="p-4 sm:p-6 space-y-4 sm:space-y-6">
             {/* Stats Cards */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
             >
               <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 border-blue-200 dark:border-blue-800">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -303,41 +303,44 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Charts Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               {/* Performance Over Time */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
+                className="min-w-0"
               >
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
+                    <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
                       <TrendingUp className="h-5 w-5" />
                       Performance Trend
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     {loading ? (
-                      <div className="flex h-[300px] items-center justify-center text-slate-500">Loading performance...</div>
+                      <div className="flex h-[240px] sm:h-[300px] items-center justify-center text-slate-500">Loading performance...</div>
                     ) : performanceData.length > 0 ? (
-                      <ResponsiveContainer width="100%" height={300}>
-                        <LineChart data={performanceData}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="month" />
-                          <YAxis domain={[0, 5]} />
-                          <Tooltip />
-                          <Line
-                            type="monotone"
-                            dataKey="score"
-                            stroke="#4f46e5"
-                            strokeWidth={3}
-                            dot={{ fill: '#4f46e5', strokeWidth: 2, r: 6 }}
-                          />
-                        </LineChart>
-                      </ResponsiveContainer>
+                      <div className="h-[240px] sm:h-[300px] w-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={performanceData}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                            <YAxis domain={[0, 5]} tick={{ fontSize: 12 }} width={32} />
+                            <Tooltip />
+                            <Line
+                              type="monotone"
+                              dataKey="score"
+                              stroke="#4f46e5"
+                              strokeWidth={3}
+                              dot={{ fill: '#4f46e5', strokeWidth: 2, r: 5 }}
+                            />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
                     ) : (
-                      <div className="flex h-[300px] items-center justify-center text-slate-500">Complete an interview to see your trend.</div>
+                      <div className="flex h-[240px] sm:h-[300px] items-center justify-center text-slate-500 text-center">Complete an interview to see your trend.</div>
                     )}
                   </CardContent>
                 </Card>
@@ -348,45 +351,48 @@ export default function Dashboard() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
+                className="min-w-0"
               >
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
+                    <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
                       <Users className="h-5 w-5" />
                       Interview Types
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     {loading ? (
-                      <div className="flex h-[300px] items-center justify-center text-slate-500">Loading categories...</div>
+                      <div className="flex h-[240px] sm:h-[300px] items-center justify-center text-slate-500">Loading categories...</div>
                     ) : interviewTypeData.length > 0 ? (
                       <>
-                        <ResponsiveContainer width="100%" height={300}>
-                          <PieChart>
-                            <Pie
-                              data={interviewTypeData}
-                              cx="50%"
-                              cy="50%"
-                              innerRadius={60}
-                              outerRadius={100}
-                              paddingAngle={5}
-                              dataKey="value"
-                            >
-                              {interviewTypeData.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={entry.color} />
-                              ))}
-                            </Pie>
-                            <Tooltip />
-                          </PieChart>
-                        </ResponsiveContainer>
-                        <div className="flex flex-wrap justify-center gap-4 mt-4">
+                        <div className="h-[240px] sm:h-[300px] w-full">
+                          <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                              <Pie
+                                data={interviewTypeData}
+                                cx="50%"
+                                cy="50%"
+                                innerRadius="45%"
+                                outerRadius="78%"
+                                paddingAngle={5}
+                                dataKey="value"
+                              >
+                                {interviewTypeData.map((entry, index) => (
+                                  <Cell key={`cell-${index}`} fill={entry.color} />
+                                ))}
+                              </Pie>
+                              <Tooltip />
+                            </PieChart>
+                          </ResponsiveContainer>
+                        </div>
+                        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mt-4">
                           {interviewTypeData.map((type, index) => (
                             <div key={index} className="flex items-center gap-2">
                               <div
-                                className="w-3 h-3 rounded-full"
+                                className="w-3 h-3 rounded-full shrink-0"
                                 style={{ backgroundColor: type.color }}
                               />
-                              <span className="text-sm text-slate-600 dark:text-slate-300">
+                              <span className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                                 {type.name}: {type.value}
                               </span>
                             </div>
@@ -394,7 +400,7 @@ export default function Dashboard() {
                         </div>
                       </>
                     ) : (
-                      <div className="flex h-[300px] items-center justify-center text-slate-500">No question categories yet.</div>
+                      <div className="flex h-[240px] sm:h-[300px] items-center justify-center text-slate-500 text-center">No question categories yet.</div>
                     )}
                   </CardContent>
                 </Card>
@@ -402,36 +408,37 @@ export default function Dashboard() {
             </div>
 
             {/* Recent Interviews & Weak Areas */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               {/* Recent Interviews */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
+                className="min-w-0"
               >
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
+                    <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
                       <Clock className="h-5 w-5" />
                       Recent Interviews
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
+                    <div className="space-y-3 sm:space-y-4">
                       {recentInterviews.length > 0 ? recentInterviews.map((interview) => (
                         <div
                           key={interview.id}
                           onClick={() => navigate(`/interview-result/${interview.id}`)}
-                          className="flex cursor-pointer items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 sm:p-4 bg-slate-50 dark:bg-slate-800 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer"
                         >
-                          <div>
-                            <p className="font-medium">{interview.type}</p>
-                            <p className="text-sm text-slate-500">
+                          <div className="min-w-0">
+                            <p className="font-medium truncate">{interview.type}</p>
+                            <p className="text-xs sm:text-sm text-slate-500">
                               {interview.date ? new Date(interview.date).toLocaleDateString('en-IN') : 'No date'} | {interview.duration}
                             </p>
                           </div>
-                          <div className="text-right">
-                            <Badge variant="success" className="mb-1">
+                          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                            <Badge variant="success" className="mb-0 sm:mb-1">
                               {typeof interview.score === 'number' ? interview.score.toFixed(1) : 'N/A'}/5
                             </Badge>
                             <p className="text-xs text-slate-500">
@@ -461,10 +468,11 @@ export default function Dashboard() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
+                className="min-w-0"
               >
                 <Card>
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
+                    <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
                       <Target className="h-5 w-5" />
                       Areas for Improvement
                     </CardTitle>

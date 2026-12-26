@@ -190,7 +190,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950">
-      <div className="flex">
+      <div className="flex flex-col md:flex-row min-h-screen">
         {/* Sidebar */}
         <Sidebar>
           <SidebarItem icon={<Home />} onClick={() => navigate('/dashboard')}>
@@ -221,24 +221,24 @@ export default function Profile() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="max-w-[1600px] mx-auto"
+            className="max-w-[1600px] mx-auto space-y-6"
           >
-            <div className="flex justify-between items-center mb-8">
-              <h1 className="text-3xl font-bold">User Profile</h1>
-              <div className="flex gap-3">
-                <ThemeToggle />
-                <Button variant="outline" onClick={() => setIsEditing(!isEditing)}>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-2 sm:mb-4">
+              <h1 className="text-2xl sm:text-3xl font-bold">User Profile</h1>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
+                <ThemeToggle className="hidden md:inline-flex" />
+                <Button variant="outline" className="flex-1 sm:flex-none" onClick={() => setIsEditing(!isEditing)}>
                   {isEditing ? <X className="mr-2 h-4 w-4" /> : <Save className="mr-2 h-4 w-4" />}
                   {isEditing ? 'Cancel' : 'Edit Profile'}
                 </Button>
-                <Button variant="destructive" onClick={handleLogout}>
+                <Button variant="destructive" className="flex-1 sm:flex-none" onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   Sign Out
                 </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {/* Profile Card */}
               <Card className="md:col-span-1 border-0 shadow-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
                 <CardContent className="pt-8 text-center">
@@ -292,16 +292,16 @@ export default function Profile() {
                       </form>
                     ) : (
                       <>
-                        <div className="flex items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
-                          <Mail className="h-5 w-5 mr-4 text-indigo-500" />
-                          <div>
+                        <div className="flex items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl min-w-0">
+                          <Mail className="h-5 w-5 mr-4 text-indigo-500 shrink-0" />
+                          <div className="min-w-0">
                             <p className="text-sm text-slate-500 dark:text-slate-400">Email Address</p>
-                            <p className="font-medium">{user?.email}</p>
+                            <p className="font-medium break-all">{user?.email}</p>
                           </div>
                         </div>
-                        <div className="flex items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
-                          <Shield className="h-5 w-5 mr-4 text-purple-500" />
-                          <div>
+                        <div className="flex items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl min-w-0">
+                          <Shield className="h-5 w-5 mr-4 text-purple-500 shrink-0" />
+                          <div className="min-w-0">
                             <p className="text-sm text-slate-500 dark:text-slate-400">Account Role</p>
                             <p className="font-medium capitalize">{user?.role}</p>
                           </div>
@@ -316,17 +316,17 @@ export default function Profile() {
                     <CardTitle className="text-xl">Platform Achievement</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="flex items-center justify-between p-6 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl text-white shadow-lg">
-                      <div className="flex items-center gap-4">
-                        <div className="h-12 w-12 rounded-lg bg-white/20 flex items-center justify-center">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl text-white shadow-lg">
+                      <div className="flex items-center gap-4 min-w-0">
+                        <div className="h-12 w-12 shrink-0 rounded-lg bg-white/20 flex items-center justify-center">
                           <Award className="h-8 w-8" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <p className="font-bold text-lg">Practice Summary</p>
                           <p className="text-indigo-100 text-sm">Based on your saved interview recordings</p>
                         </div>
                       </div>
-                      <div className="text-right">
+                      <div className="text-left sm:text-right shrink-0">
                         <p className="text-2xl font-bold">{analytics?.totalInterviews || 0}</p>
                         <p className="text-xs text-indigo-100">interviews</p>
                       </div>
@@ -356,9 +356,9 @@ export default function Profile() {
             >
               <Card className="border-0 shadow-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
                 <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-xl flex items-center gap-2">
-                      <Video className="h-5 w-5 text-indigo-500" />
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                      <Video className="h-5 w-5 text-indigo-500 shrink-0" />
                       My Interview Recordings
                     </CardTitle>
                     <Badge variant="secondary">{recordings.length} recordings</Badge>
@@ -388,51 +388,53 @@ export default function Profile() {
                           key={rec._id}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 hover:shadow-lg transition-all"
+                          className="flex flex-col lg:flex-row lg:items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 hover:shadow-lg transition-all"
                         >
-                          {/* Thumbnail / Play */}
-                          <div
-                            className="w-28 h-20 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform relative shrink-0"
-                            onClick={() => setPlayingVideo(playingVideo === rec._id ? null : rec._id)}
-                          >
-                            <Play className="h-8 w-8 text-white" />
-                            <div className="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded font-mono">
-                              {formatDuration(rec.recordingDuration)}
-                            </div>
-                          </div>
-
-                          {/* Info */}
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-semibold text-sm">Interview Session</span>
-                              {rec.isPublished ? (
-                                <Badge className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 text-xs">
-                                  <Globe className="h-3 w-3 mr-1" />
-                                  Published
-                                </Badge>
-                              ) : (
-                                <Badge variant="secondary" className="text-xs">
-                                  <GlobeLock className="h-3 w-3 mr-1" />
-                                  Private
-                                </Badge>
-                              )}
-                            </div>
-                            <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                              <span className="flex items-center gap-1">
-                                <Award className="h-3 w-3" />
-                                Score: {typeof rec.finalScore === 'number' ? rec.finalScore.toFixed(1) : 'N/A'}/5
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <Clock className="h-3 w-3" />
+                          <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                            {/* Thumbnail / Play */}
+                            <div
+                              className="w-24 h-16 sm:w-28 sm:h-20 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-700 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform relative shrink-0"
+                              onClick={() => setPlayingVideo(playingVideo === rec._id ? null : rec._id)}
+                            >
+                              <Play className="h-7 w-7 sm:h-8 sm:w-8 text-white" />
+                              <div className="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded font-mono">
                                 {formatDuration(rec.recordingDuration)}
-                              </span>
-                              <span>{rec.questions?.length || 0} questions</span>
-                              <span>{formatDate(rec.completedAt)}</span>
+                              </div>
+                            </div>
+
+                            {/* Info */}
+                            <div className="flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2 mb-1">
+                                <span className="font-semibold text-sm">Interview Session</span>
+                                {rec.isPublished ? (
+                                  <Badge className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 text-xs">
+                                    <Globe className="h-3 w-3 mr-1" />
+                                    Published
+                                  </Badge>
+                                ) : (
+                                  <Badge variant="secondary" className="text-xs">
+                                    <GlobeLock className="h-3 w-3 mr-1" />
+                                    Private
+                                  </Badge>
+                                )}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                                <span className="flex items-center gap-1">
+                                  <Award className="h-3 w-3" />
+                                  Score: {typeof rec.finalScore === 'number' ? rec.finalScore.toFixed(1) : 'N/A'}/5
+                                </span>
+                                <span className="flex items-center gap-1">
+                                  <Clock className="h-3 w-3" />
+                                  {formatDuration(rec.recordingDuration)}
+                                </span>
+                                <span>{rec.questions?.length || 0} questions</span>
+                                <span>{formatDate(rec.completedAt)}</span>
+                              </div>
                             </div>
                           </div>
 
                           {/* Actions */}
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
                             {rec.isPublished ? (
                               <Button
                                 size="sm"
@@ -521,9 +523,9 @@ export default function Profile() {
             >
               <Card className="border-0 shadow-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
                 <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-xl flex items-center gap-2">
-                      <Code2 className="h-5 w-5 text-indigo-500" />
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                      <Code2 className="h-5 w-5 text-indigo-500 shrink-0" />
                       Coding Practice Sessions
                     </CardTitle>
                     <Badge variant="secondary">{codingSessions.length} sessions</Badge>
@@ -558,40 +560,42 @@ export default function Profile() {
                             key={session._id}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 hover:shadow-lg transition-all"
+                            className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 hover:shadow-lg transition-all"
                           >
-                            <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shrink-0">
-                              <Code2 className="h-6 w-6 text-white" />
-                            </div>
-
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <span className="font-semibold text-sm">{challenge?.title || 'Coding Session'}</span>
-                                <Badge
-                                  variant="secondary"
-                                  className={`text-xs capitalize ${challenge?.difficulty === 'easy'
-                                      ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300'
-                                      : challenge?.difficulty === 'medium'
-                                        ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300'
-                                        : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
-                                    }`}
-                                >
-                                  {challenge?.difficulty}
-                                </Badge>
+                            <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shrink-0">
+                                <Code2 className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                               </div>
-                              <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                                <span className="flex items-center gap-1">
-                                  <Award className="h-3 w-3" />
-                                  Score: {score}/5
-                                </span>
-                                <span className="flex items-center gap-1">
-                                  <CheckCircle2 className="h-3 w-3" />
-                                  {passed}/{total} passed
-                                </span>
-                                <span className="flex items-center gap-1">
-                                  <Clock className="h-3 w-3" />
-                                  {session.completedAt ? formatDate(session.completedAt) : 'In progress'}
-                                </span>
+
+                              <div className="flex-1 min-w-0">
+                                <div className="flex flex-wrap items-center gap-2 mb-1">
+                                  <span className="font-semibold text-sm truncate">{challenge?.title || 'Coding Session'}</span>
+                                  <Badge
+                                    variant="secondary"
+                                    className={`text-xs capitalize ${challenge?.difficulty === 'easy'
+                                        ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300'
+                                        : challenge?.difficulty === 'medium'
+                                          ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300'
+                                          : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
+                                      }`}
+                                  >
+                                    {challenge?.difficulty}
+                                  </Badge>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                                  <span className="flex items-center gap-1">
+                                    <Award className="h-3 w-3" />
+                                    Score: {score}/5
+                                  </span>
+                                  <span className="flex items-center gap-1">
+                                    <CheckCircle2 className="h-3 w-3" />
+                                    {passed}/{total} passed
+                                  </span>
+                                  <span className="flex items-center gap-1">
+                                    <Clock className="h-3 w-3" />
+                                    {session.completedAt ? formatDate(session.completedAt) : 'In progress'}
+                                  </span>
+                                </div>
                               </div>
                             </div>
 
@@ -600,7 +604,7 @@ export default function Profile() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => navigate(`/interview-result/${session._id}`)}
-                                className="text-xs"
+                                className="w-full sm:w-auto text-xs"
                               >
                                 <BarChart3 className="mr-1 h-3.5 w-3.5" />
                                 View Analysis

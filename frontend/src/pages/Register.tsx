@@ -30,20 +30,20 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
-      <div className="bg-white/95 p-5 sm:p-8 rounded-2xl shadow-xl border border-slate-200 w-full max-w-md mx-4">
-        <h1 className="text-2xl font-bold text-center mb-6">PrepVerse</h1>
-        <h2 className="text-xl text-center mb-6">Register</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950 px-4 py-8">
+      <div className="bg-white/95 dark:bg-slate-900/95 p-5 sm:p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md text-slate-900 dark:text-slate-100">
+        <h1 className="text-2xl font-bold text-center mb-2">PrepVerse</h1>
+        <h2 className="text-xl text-center mb-6 text-slate-700 dark:text-slate-300">Register</h2>
         
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <div className="bg-red-100 dark:bg-red-900/40 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-200 px-4 py-3 rounded mb-4 text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label htmlFor="register-name" className="block text-gray-700 text-sm font-bold mb-2">
+            <label htmlFor="register-name" className="block text-gray-700 dark:text-slate-200 text-sm font-bold mb-2">
               Name
             </label>
             <input
@@ -51,13 +51,13 @@ export default function Register() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500"
               required
             />
           </div>
 
           <div className="mb-4">
-            <label htmlFor="register-email" className="block text-gray-700 text-sm font-bold mb-2">
+            <label htmlFor="register-email" className="block text-gray-700 dark:text-slate-200 text-sm font-bold mb-2">
               Email
             </label>
             <input
@@ -65,13 +65,13 @@ export default function Register() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500"
               required
             />
           </div>
 
           <div className="mb-6">
-            <label htmlFor="register-password" className="block text-gray-700 text-sm font-bold mb-2">
+            <label htmlFor="register-password" className="block text-gray-700 dark:text-slate-200 text-sm font-bold mb-2">
               Password
             </label>
             <input
@@ -79,7 +79,7 @@ export default function Register() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500"
               required
             />
           </div>
@@ -87,15 +87,15 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 disabled:opacity-50"
+            className="w-full bg-blue-600 text-white py-2.5 px-4 rounded-lg hover:bg-blue-700 disabled:opacity-50 font-medium"
           >
             {loading ? 'Registering...' : 'Register'}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-gray-600">
+        <p className="mt-4 text-center text-gray-600 dark:text-slate-400 text-sm">
           Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 hover:underline">
+          <Link to="/login" className="text-blue-600 dark:text-blue-400 hover:underline">
             Login
           </Link>
         </p>

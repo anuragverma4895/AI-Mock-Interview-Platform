@@ -168,33 +168,33 @@ export default function LiveCodingEditor() {
       <motion.header
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 p-4"
+        className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 p-3 sm:p-4"
       >
-        <div className="w-full max-w-[1840px] mx-auto flex flex-wrap justify-between items-center gap-4 px-1 sm:px-3">
-          <div className="flex items-center space-x-4">
+        <div className="w-full max-w-[1840px] mx-auto flex flex-wrap justify-between items-center gap-3 px-1 sm:px-3">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
             <Button
               size="sm"
               variant="ghost"
               onClick={() => navigate('/coding')}
-              className="flex items-center gap-1"
+              className="flex items-center gap-1 shrink-0 px-2 sm:px-3"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back
+              <span className="hidden sm:inline">Back</span>
             </Button>
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
               <Code className="h-5 w-5 text-white" />
             </div>
-            <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent truncate">
                 Coding Practice
               </h1>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 truncate">
                 {challenge?.title || 'Loading...'}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
             <Button
               size="sm"
               onClick={handleSubmit}
@@ -238,127 +238,67 @@ export default function LiveCodingEditor() {
       ) : (
         <div className="w-full max-w-[1840px] mx-auto px-3 sm:px-5 lg:px-6 py-4">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.4fr)] 2xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.5fr)] gap-4 lg:gap-5 items-start">
-          {/* Left Panel - Challenge Description */}
+          {/* Problem Statement */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="min-w-0 space-y-4"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="min-w-0 lg:col-start-1"
           >
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Zap className="h-5 w-5 text-indigo-600" />
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
+                  <Zap className="h-5 w-5 text-indigo-600 shrink-0" />
                   Problem Statement
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+              <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">
+                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-4 break-words">
                   {challenge?.description || 'No description available.'}
                 </p>
 
                 {challenge?.testCases && challenge.testCases.length > 0 && (
-                  <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-lg mb-4">
-                    <h4 className="font-semibold mb-2 text-slate-900 dark:text-slate-100">Example:</h4>
-                    <div className="font-mono text-sm space-y-1">
+                  <div className="bg-slate-100 dark:bg-slate-800 p-3 sm:p-4 rounded-lg mb-4 overflow-x-auto">
+                    <h4 className="font-semibold mb-2 text-slate-900 dark:text-slate-100 text-sm sm:text-base">Example:</h4>
+                    <div className="font-mono text-xs sm:text-sm space-y-1 break-words">
                       <div><span className="text-blue-600">Input:</span> {challenge.testCases[0].input}</div>
                       <div><span className="text-green-600">Output:</span> {challenge.testCases[0].expectedOutput}</div>
                     </div>
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="text-center p-3 bg-blue-50 dark:bg-blue-950 rounded-lg">
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 capitalize">{challenge?.difficulty}</div>
-                    <div className="text-sm text-blue-700 dark:text-blue-300">Difficulty</div>
+                    <div className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400 capitalize">{challenge?.difficulty}</div>
+                    <div className="text-xs sm:text-sm text-blue-700 dark:text-blue-300">Difficulty</div>
                   </div>
                   <div className="text-center p-3 bg-purple-50 dark:bg-purple-950 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">{challenge?.testCases?.length || 0}</div>
-                    <div className="text-sm text-purple-700 dark:text-purple-300">Test Cases</div>
+                    <div className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400">{challenge?.testCases?.length || 0}</div>
+                    <div className="text-xs sm:text-sm text-purple-700 dark:text-purple-300">Test Cases</div>
                   </div>
                 </div>
               </CardContent>
             </Card>
-
-            {/* Output Console */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Terminal className="h-5 w-5" />
-                  Console Output
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Textarea
-                  value={output}
-                  readOnly
-                  className="h-32 font-mono text-sm bg-slate-900 text-green-400 border-slate-700"
-                  placeholder="JavaScript runs locally; Python, Java, C++ and C use a configured isolated compiler."
-                />
-              </CardContent>
-            </Card>
-
-            {/* Test Results */}
-            {testResults.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Terminal className="h-5 w-5" />
-                    {language === 'javascript' ? 'Browser Test Results' : 'Compiler Test Results'}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {testResults.map((result, index) => (
-                      <div
-                        key={index}
-                        className={`p-3 rounded-lg border ${
-                          result.passed
-                            ? 'bg-green-50 border-green-200 dark:bg-green-950 dark:border-green-800'
-                            : 'bg-red-50 border-red-200 dark:bg-red-950 dark:border-red-800'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="font-medium">Test Case {index + 1}</span>
-                          {result.passed ? (
-                            <CheckCircle className="h-5 w-5 text-green-600" />
-                          ) : (
-                            <XCircle className="h-5 w-5 text-red-600" />
-                          )}
-                        </div>
-                        <div className="text-sm space-y-1">
-                          <div><span className="font-medium">Input:</span> {result.input}</div>
-                          <div><span className="font-medium">Expected:</span> {result.expected}</div>
-                          {!result.passed && (
-                            <div><span className="font-medium">Actual:</span> {result.actual}</div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
           </motion.div>
 
-          {/* Right Panel - Code Editor */}
+          {/* Code Editor (2nd on mobile for easy access, right column on desktop) */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="min-w-0 space-y-4"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3 space-y-4"
           >
             <Card className="overflow-hidden">
-              <CardHeader className="pb-3">
+              <CardHeader className="p-4 sm:p-6 pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <CardTitle className="flex items-center gap-2">
-                    <Code className="h-5 w-5" />
+                  <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
+                    <Code className="h-5 w-5 shrink-0" />
                     Code Editor
                   </CardTitle>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <select
                       value={language}
                       onChange={handleLanguageChange}
                       disabled={isRunning || isSubmitting || isChangingChallenge}
-                      className="text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow"
+                      className="flex-1 sm:flex-none text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow"
                     >
                       <option value="javascript">JavaScript</option>
                       <option value="python">Python</option>
@@ -371,7 +311,7 @@ export default function LiveCodingEditor() {
                       variant="outline"
                       onClick={resetCode}
                       disabled={isRunning || isSubmitting || isChangingChallenge}
-                      className="flex items-center gap-2"
+                      className="flex items-center gap-1.5"
                     >
                       <RotateCcw className="h-4 w-4" />
                       Reset
@@ -380,7 +320,7 @@ export default function LiveCodingEditor() {
                       size="sm"
                       onClick={runCode}
                       disabled={!session || isRunning || isSubmitting || isChangingChallenge}
-                      className="flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                      className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
                     >
                       {isRunning ? (
                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -398,7 +338,7 @@ export default function LiveCodingEditor() {
                   : 'Runs through an isolated compiler service, not Gemini. Backend requires a working Judge0 endpoint.'}
               </div>
               <CardContent className="p-0">
-                <div className="h-[min(64vh,720px)] min-h-[420px] overflow-hidden">
+                <div className="h-[340px] sm:h-[440px] lg:h-[min(64vh,720px)] lg:min-h-[420px] overflow-hidden">
                   <Editor
                     height="100%"
                     language={language}
@@ -423,8 +363,68 @@ export default function LiveCodingEditor() {
                 </div>
               </CardContent>
             </Card>
-
           </motion.div>
+
+          {/* Output Console & Test Results */}
+          <div className="min-w-0 lg:col-start-1 space-y-4">
+            <Card>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
+                  <Terminal className="h-5 w-5 shrink-0" />
+                  Console Output
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">
+                <Textarea
+                  value={output}
+                  readOnly
+                  className="h-32 font-mono text-xs sm:text-sm bg-slate-900 text-green-400 border-slate-700"
+                  placeholder="JavaScript runs locally; Python, Java, C++ and C use a configured isolated compiler."
+                />
+              </CardContent>
+            </Card>
+
+            {testResults.length > 0 && (
+              <Card>
+                <CardHeader className="p-4 sm:p-6">
+                  <CardTitle className="flex items-center gap-2 text-lg sm:text-2xl">
+                    <Terminal className="h-5 w-5 shrink-0" />
+                    {language === 'javascript' ? 'Browser Test Results' : 'Compiler Test Results'}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">
+                  <div className="space-y-3">
+                    {testResults.map((result, index) => (
+                      <div
+                        key={index}
+                        className={`p-3 rounded-lg border ${
+                          result.passed
+                            ? 'bg-green-50 border-green-200 dark:bg-green-950 dark:border-green-800'
+                            : 'bg-red-50 border-red-200 dark:bg-red-950 dark:border-red-800'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm sm:text-base">Test Case {index + 1}</span>
+                          {result.passed ? (
+                            <CheckCircle className="h-5 w-5 text-green-600 shrink-0" />
+                          ) : (
+                            <XCircle className="h-5 w-5 text-red-600 shrink-0" />
+                          )}
+                        </div>
+                        <div className="text-xs sm:text-sm space-y-1 break-words font-mono">
+                          <div><span className="font-medium">Input:</span> {result.input}</div>
+                          <div><span className="font-medium">Expected:</span> {result.expected}</div>
+                          {!result.passed && (
+                            <div><span className="font-medium">Actual:</span> {result.actual}</div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
         </div>
       </div>
     )}

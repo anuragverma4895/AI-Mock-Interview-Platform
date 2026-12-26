@@ -49,6 +49,12 @@
     --ring: 129 140 248;
   }
 
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground transition-colors duration-200;
   }

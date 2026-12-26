@@ -74,18 +74,18 @@ export default function InterviewConversation({ questions, variant = 'dark', rev
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 <div className={dark
-                  ? 'px-4 sm:px-5 py-4 border-b lg:border-b-0 lg:border-r border-white/10'
-                  : 'px-4 sm:px-5 py-4 border-b lg:border-b-0 lg:border-r border-slate-200'}>
+                  ? 'min-w-0 px-4 sm:px-5 py-4 border-b lg:border-b-0 lg:border-r border-white/10'
+                  : 'min-w-0 px-4 sm:px-5 py-4 border-b lg:border-b-0 lg:border-r border-slate-200'}>
                   <div className={dark ? 'flex items-center gap-2 text-blue-200 text-xs font-semibold mb-2' : 'flex items-center gap-2 text-indigo-700 text-xs font-semibold mb-2'}>
-                    <Bot className="w-4 h-4" /> INTERVIEW QUESTION
+                    <Bot className="w-4 h-4 shrink-0" /> INTERVIEW QUESTION
                   </div>
                   <p className={dark ? 'text-white leading-relaxed whitespace-pre-wrap break-words' : 'text-slate-800 leading-relaxed whitespace-pre-wrap break-words'}>
                     {question.question}
                   </p>
                 </div>
-                <div className="px-4 sm:px-5 py-4">
+                <div className="min-w-0 px-4 sm:px-5 py-4">
                   <div className={dark ? 'flex items-center gap-2 text-emerald-300 text-xs font-semibold mb-2' : 'flex items-center gap-2 text-teal-700 text-xs font-semibold mb-2'}>
-                    <UserRound className="w-4 h-4" /> YOUR ANSWER
+                    <UserRound className="w-4 h-4 shrink-0" /> YOUR ANSWER
                   </div>
                   <p className={dark ? 'text-blue-50/95 leading-relaxed whitespace-pre-wrap break-words' : 'text-slate-700 leading-relaxed whitespace-pre-wrap break-words'}>
                     {question.answer?.trim() || 'Waiting for your answer...'}

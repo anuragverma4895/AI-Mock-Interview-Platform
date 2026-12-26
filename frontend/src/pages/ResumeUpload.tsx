@@ -91,33 +91,34 @@ export default function ResumeUpload() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <nav className="bg-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex justify-between items-center h-16">
-            <h1 className="text-xl font-bold">PrepVerse - Resume Analysis</h1>
+    <div className="min-h-screen bg-gray-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <nav className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4">
+          <div className="flex justify-between items-center h-16 gap-2">
+            <h1 className="text-base sm:text-xl font-bold truncate">PrepVerse - Resume Analysis</h1>
             <button
               onClick={() => navigate('/')}
-              className="text-gray-700 hover:text-blue-600"
+              className="text-xs sm:text-sm font-medium text-gray-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
             >
-              Back to Dashboard
+              <span className="hidden sm:inline">Back to Dashboard</span>
+              <span className="sm:hidden">Dashboard</span>
             </button>
           </div>
         </div>
       </nav>
 
-      <div className={`w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 ${step === "selectRole" ? "max-w-6xl" : "max-w-3xl"}`}>
-        <div className="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-lg">
+      <div className={`w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 ${step === "selectRole" ? "max-w-6xl" : "max-w-3xl"}`}>
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg">
 
           {step === 'upload' && (
             <>
-              <h2 className="text-2xl font-bold mb-6">Upload Your Resume</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Upload Your Resume</h2>
+              <p className="text-sm sm:text-base text-gray-600 dark:text-slate-300 mb-6">
                 Upload your resume (PDF or DOCX) to analyze it for specific job roles.
               </p>
 
               <div className="mb-6">
-                <label htmlFor="resume-file" className="block text-gray-700 text-sm font-bold mb-2">
+                <label htmlFor="resume-file" className="block text-gray-700 dark:text-slate-200 text-sm font-bold mb-2">
                   Select Resume File
                 </label>
                 <input
@@ -125,14 +126,14 @@ export default function ResumeUpload() {
                   type="file"
                   accept=".pdf,.docx"
                   onChange={handleFileChange}
-                  className="w-full border border-gray-300 rounded p-2"
+                  className="w-full border border-gray-300 dark:border-slate-700 rounded-lg p-2 text-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-700 dark:file:bg-slate-800 dark:file:text-blue-300"
                 />
-                <p className="text-sm text-gray-500 mt-1">Accepted formats: PDF, DOCX (Max 5MB)</p>
+                <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 mt-1">Accepted formats: PDF, DOCX (Max 5MB)</p>
               </div>
 
               {file && (
-                <div className="mb-4 p-3 bg-blue-50 rounded">
-                  <p className="text-blue-700">Selected: {file.name}</p>
+                <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-950/50 rounded-lg">
+                  <p className="text-blue-700 dark:text-blue-300 text-sm break-all">Selected: {file.name}</p>
                 </div>
               )}
 
@@ -154,12 +155,12 @@ export default function ResumeUpload() {
 
           {step === 'selectRole' && (
             <>
-              <h2 className="text-2xl font-bold mb-6">Select Role for Analysis</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Select Role for Analysis</h2>
+              <p className="text-sm sm:text-base text-gray-600 dark:text-slate-300 mb-6">
                 Choose the job role you want to analyze your resume for.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6">
                 {jobRoles.map((role) => (
                   <button
                     type="button"
@@ -168,12 +169,12 @@ export default function ResumeUpload() {
                     onClick={() => setSelectedRole(role.id)}
                     className={`w-full h-full text-left p-4 border-2 rounded-xl cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                       selectedRole === role.id
-                        ? 'border-blue-500 bg-blue-50'
-                        : 'border-gray-300 hover:border-gray-400'
+                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/50'
+                        : 'border-gray-300 dark:border-slate-700 hover:border-gray-400'
                     }`}
                   >
                     <h3 className="font-semibold">{role.label}</h3>
-                    <p className="text-sm text-gray-600">{role.description}</p>
+                    <p className="text-sm text-gray-600 dark:text-slate-400">{role.description}</p>
                   </button>
                 ))}
               </div>
@@ -197,9 +198,9 @@ export default function ResumeUpload() {
 
           {step === 'results' && analysisResult && (
             <>
-              <h2 className="text-2xl font-bold mb-6">Resume Analysis Results</h2>
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Resume Analysis Results</h2>
 
-              <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+              <div className="mb-6 p-4 bg-gray-50 dark:bg-slate-800/60 rounded-lg">
                 <div className="text-center mb-4">
                   <div className={`inline-flex items-center justify-center w-20 h-20 rounded-full text-white text-2xl font-bold ${
                     analysisResult.suitabilityScore >= 80 ? 'bg-green-500' :
@@ -251,16 +252,16 @@ export default function ResumeUpload() {
 
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Start Your Mock Interview</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <button
                     onClick={handleStartWithResume}
-                    className="bg-green-600 text-white py-3 px-4 rounded hover:bg-green-700"
+                    className="bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 font-medium"
                   >
                     With Resume
                   </button>
                   <button
                     onClick={handleStartWithoutResume}
-                    className="bg-gray-600 text-white py-3 px-4 rounded hover:bg-gray-700"
+                    className="bg-gray-600 text-white py-3 px-4 rounded-lg hover:bg-gray-700 font-medium"
                   >
                     Without Resume
                   </button>

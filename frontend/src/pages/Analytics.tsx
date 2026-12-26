@@ -37,17 +37,18 @@ export default function Analytics() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 text-slate-900 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950 dark:text-slate-100">
-      <nav className="border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur-md dark:border-slate-800/60 dark:bg-slate-900/80">
-        <div className="max-w-[1600px] mx-auto px-4">
-          <div className="flex justify-between items-center h-16">
-            <h1 className="text-xl font-bold">PrepVerse - Analytics</h1>
-            <div className="flex items-center gap-3">
+      <nav className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur-md dark:border-slate-800/60 dark:bg-slate-900/80">
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-4">
+          <div className="flex justify-between items-center h-16 gap-2">
+            <h1 className="text-base sm:text-xl font-bold truncate">PrepVerse - Analytics</h1>
+            <div className="flex items-center gap-2 shrink-0">
               <ThemeToggle />
               <button
                 onClick={() => navigate('/dashboard')}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-300"
+                className="rounded-lg px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-300 whitespace-nowrap"
               >
-                Back to Dashboard
+                <span className="hidden sm:inline">Back to Dashboard</span>
+                <span className="sm:hidden">Dashboard</span>
               </button>
             </div>
           </div>
@@ -104,66 +105,113 @@ export default function Analytics() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-900/80">
-          <h3 className="text-xl font-bold mb-4">Past Mock Interviews</h3>
+        <div className="rounded-lg border border-slate-200/70 bg-white/80 p-4 sm:p-6 shadow-sm backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-900/80">
+          <h3 className="text-lg sm:text-xl font-bold mb-4">Past Mock Interviews</h3>
           {analytics?.recentInterviews && analytics.recentInterviews.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="min-w-full">
-                <thead className="bg-slate-50 dark:bg-slate-800/80">
-                  <tr>
-                    <th className="px-4 py-2 text-left">Date</th>
-                    <th className="px-4 py-2 text-left">Score</th>
-                    <th className="px-4 py-2 text-left">Answered</th>
-                    <th className="px-4 py-2 text-left">Recording</th>
-                    <th className="px-4 py-2 text-left">Details</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {analytics.recentInterviews.map((interview, i) => (
-                    <tr
-                      key={interview.id || i}
-                      onClick={() => navigate(`/interview-result/${interview.id}`)}
-                      className="border-t border-slate-200 cursor-pointer transition-colors hover:bg-blue-50 dark:border-slate-800 dark:hover:bg-slate-800/80"
-                    >
-                      <td className="px-4 py-2">
+            <>
+              {/* Mobile Card View */}
+              <div className="space-y-3 md:hidden">
+                {analytics.recentInterviews.map((interview, i) => (
+                  <div
+                    key={interview.id || i}
+                    onClick={() => navigate(`/interview-result/${interview.id}`)}
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-4 space-y-3 cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-medium">
                         {interview.date ? new Date(interview.date).toLocaleDateString() : 'No date'}
-                      </td>
-                      <td className="px-4 py-2">
-                          <span className={`px-2 py-1 rounded ${
-                          interview.finalScore >= 4 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' :
-                          interview.finalScore >= 3 ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300' :
-                          'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
-                        }`}>
-                          {Number(interview.finalScore || 0).toFixed(1)}
+                      </span>
+                      <span className={`px-2.5 py-0.5 rounded text-xs font-semibold ${
+                        interview.finalScore >= 4 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' :
+                        interview.finalScore >= 3 ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300' :
+                        'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+                      }`}>
+                        Score: {Number(interview.finalScore || 0).toFixed(1)}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                      <span>Answered: {interview.answeredCount ?? interview.questionCount} / {interview.questionCount}</span>
+                      {interview.hasRecording ? (
+                        <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-300">
+                          <PlayCircle className="h-3.5 w-3.5" /> Recording saved
                         </span>
-                      </td>
-                      <td className="px-4 py-2">{interview.answeredCount ?? interview.questionCount} / {interview.questionCount}</td>
-                      <td className="px-4 py-2">
-                        {interview.hasRecording ? (
-                          <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-300">
-                            <PlayCircle className="h-4 w-4" /> Saved
-                          </span>
-                        ) : (
-                          <span className="text-slate-500 dark:text-slate-400">Not saved</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-2">
-                        <button
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            navigate(`/interview-result/${interview.id}`);
-                          }}
-                          className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
-                        >
-                          <BarChart3 className="h-4 w-4" />
-                          View analysis
-                        </button>
-                      </td>
+                      ) : (
+                        <span className="text-slate-500 dark:text-slate-400">No recording</span>
+                      )}
+                    </div>
+                    <button
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        navigate(`/interview-result/${interview.id}`);
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                    >
+                      <BarChart3 className="h-4 w-4" />
+                      View analysis
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="min-w-full">
+                  <thead className="bg-slate-50 dark:bg-slate-800/80">
+                    <tr>
+                      <th className="px-4 py-2 text-left whitespace-nowrap">Date</th>
+                      <th className="px-4 py-2 text-left whitespace-nowrap">Score</th>
+                      <th className="px-4 py-2 text-left whitespace-nowrap">Answered</th>
+                      <th className="px-4 py-2 text-left whitespace-nowrap">Recording</th>
+                      <th className="px-4 py-2 text-left whitespace-nowrap">Details</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {analytics.recentInterviews.map((interview, i) => (
+                      <tr
+                        key={interview.id || i}
+                        onClick={() => navigate(`/interview-result/${interview.id}`)}
+                        className="border-t border-slate-200 cursor-pointer transition-colors hover:bg-blue-50 dark:border-slate-800 dark:hover:bg-slate-800/80"
+                      >
+                        <td className="px-4 py-2 whitespace-nowrap">
+                          {interview.date ? new Date(interview.date).toLocaleDateString() : 'No date'}
+                        </td>
+                        <td className="px-4 py-2 whitespace-nowrap">
+                            <span className={`px-2 py-1 rounded ${
+                            interview.finalScore >= 4 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' :
+                            interview.finalScore >= 3 ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300' :
+                            'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+                          }`}>
+                            {Number(interview.finalScore || 0).toFixed(1)}
+                          </span>
+                        </td>
+                        <td className="px-4 py-2 whitespace-nowrap">{interview.answeredCount ?? interview.questionCount} / {interview.questionCount}</td>
+                        <td className="px-4 py-2 whitespace-nowrap">
+                          {interview.hasRecording ? (
+                            <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-300">
+                              <PlayCircle className="h-4 w-4" /> Saved
+                            </span>
+                          ) : (
+                            <span className="text-slate-500 dark:text-slate-400">Not saved</span>
+                          )}
+                        </td>
+                        <td className="px-4 py-2 whitespace-nowrap">
+                          <button
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              navigate(`/interview-result/${interview.id}`);
+                            }}
+                            className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+                          >
+                            <BarChart3 className="h-4 w-4" />
+                            View analysis
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           ) : (
             <p className="text-slate-500 dark:text-slate-400">No interviews completed yet</p>
           )}

@@ -66,10 +66,11 @@ export default function VideoPlayer({ videoUrl, title = 'Interview Recording', o
       className="w-full bg-black rounded-xl overflow-hidden shadow-2xl"
     >
       {/* Video Container */}
-      <div className="relative bg-black aspect-video">
+      <div className="relative bg-black aspect-video group">
         <video
           ref={videoRef}
           src={videoUrl}
+          playsInline
           onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
           className="w-full h-full"
@@ -79,15 +80,15 @@ export default function VideoPlayer({ videoUrl, title = 'Interview Recording', o
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity flex flex-col justify-between p-4"
+          className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2.5 sm:p-4"
         >
           {/* Header */}
-          <div className="flex justify-between items-center">
-            <h3 className="text-white font-semibold">{title}</h3>
+          <div className="flex justify-between items-center gap-2 min-w-0">
+            <h3 className="text-white text-sm sm:text-base font-semibold truncate">{title}</h3>
             {onClose && (
               <button
                 onClick={onClose}
-                className="text-white/80 hover:text-white text-2xl"
+                className="text-white/80 hover:text-white text-2xl shrink-0"
               >
                 ×
               </button>
@@ -113,28 +114,28 @@ export default function VideoPlayer({ videoUrl, title = 'Interview Recording', o
             />
 
             {/* Controls */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <button
                   onClick={togglePlay}
-                  className="text-white hover:text-cyan-400 transition"
+                  className="text-white hover:text-cyan-400 transition shrink-0"
                 >
                   {isPlaying ? (
-                    <Pause className="w-6 h-6" />
+                    <Pause className="w-5 h-5 sm:w-6 sm:h-6" />
                   ) : (
-                    <Play className="w-6 h-6" />
+                    <Play className="w-5 h-5 sm:w-6 sm:h-6" />
                   )}
                 </button>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <button
                     onClick={toggleMute}
-                    className="text-white hover:text-cyan-400 transition"
+                    className="text-white hover:text-cyan-400 transition shrink-0"
                   >
                     {isMuted ? (
-                      <VolumeX className="w-5 h-5" />
+                      <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />
                     ) : (
-                      <Volume2 className="w-5 h-5" />
+                      <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
                     )}
                   </button>
                   <input
@@ -143,16 +144,16 @@ export default function VideoPlayer({ videoUrl, title = 'Interview Recording', o
                     max="100"
                     value={volume}
                     onChange={handleVolumeChange}
-                    className="w-20 h-1 bg-white/20 rounded-lg cursor-pointer accent-cyan-400"
+                    className="hidden sm:block w-20 h-1 bg-white/20 rounded-lg cursor-pointer accent-cyan-400"
                   />
                 </div>
 
-                <span className="text-white text-sm font-mono">
+                <span className="text-white text-xs sm:text-sm font-mono whitespace-nowrap">
                   {formatTime(currentTime)} / {formatTime(duration)}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={toggleFullscreen}
                   className="text-white hover:text-cyan-400 transition"

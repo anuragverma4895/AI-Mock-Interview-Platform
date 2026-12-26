@@ -69,36 +69,40 @@ export default function DemoPage() {
         animate={{ y: 0 }}
         className="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <motion.div className="flex items-center" whileHover={{ scale: 1.05 }}>
-              <Logo />
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16 gap-2">
+            <motion.div className="flex items-center shrink-0" whileHover={{ scale: 1.05 }}>
+              <Logo size="sm" className="sm:hidden" />
+              <Logo className="hidden sm:flex" />
             </motion.div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               <ThemeToggle />
-              <Button variant="ghost" onClick={() => navigate("/")}>
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
+              <Button variant="ghost" size="sm" className="px-2 sm:px-4 md:h-10" onClick={() => navigate("/")}>
+                <ArrowLeft className="mr-1 sm:mr-2 h-4 w-4" />
+                <span className="hidden sm:inline">Back to Home</span>
+                <span className="sm:hidden text-xs">Home</span>
               </Button>
-              <Button onClick={() => navigate("/register")}>Get Started</Button>
+              <Button size="sm" className="px-2.5 sm:px-4 md:h-10 text-xs sm:text-sm" onClick={() => navigate("/register")}>
+                Get Started
+              </Button>
             </div>
           </div>
         </div>
       </motion.nav>
 
       {/* Header */}
-      <section className="pt-28 pb-12 px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <Badge variant="indigo" className="mb-4">
               Watch Real Interviews
             </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
                 Interview Demos
               </span>
             </h1>
-            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
               Watch how other candidates tackle mock interviews. Learn from their approaches and get inspired to practice more.
             </p>
           </motion.div>
@@ -212,21 +216,21 @@ export default function DemoPage() {
               className="bg-slate-900 rounded-2xl overflow-hidden max-w-4xl w-full shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-4 border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold">
+              <div className="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-white/10">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold">
                     {selectedVideo.userName.charAt(0)}
                   </div>
-                  <div>
-                    <p className="text-white font-semibold text-sm">{selectedVideo.userName}'s Interview</p>
-                    <p className="text-white/50 text-xs">
+                  <div className="min-w-0">
+                    <p className="text-white font-semibold text-sm truncate">{selectedVideo.userName}'s Interview</p>
+                    <p className="text-white/50 text-xs truncate">
                       Score: {typeof selectedVideo.score === "number" ? selectedVideo.score.toFixed(1) : "N/A"}/5 • {selectedVideo.questionsCount} questions • {formatDuration(selectedVideo.duration)}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedVideo(null)}
-                  className="text-white/50 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+                  className="text-white/50 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors shrink-0"
                 >
                   <X className="h-5 w-5" />
                 </button>

@@ -483,16 +483,16 @@ export default function Interview() {
         className="min-h-screen bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 flex items-center justify-center p-4"
       >
         <Card className="bg-white/20 backdrop-blur-xl border border-white/20 shadow-2xl max-w-lg w-full">
-          <CardContent className="p-12 text-center">
+          <CardContent className="p-6 sm:p-12 text-center">
             <motion.div
               animate={{ rotate: [0, 10, -10, 0] }}
               transition={{ repeat: Infinity, duration: 2 }}
-              className="text-8xl mb-6"
+              className="text-6xl sm:text-8xl mb-4 sm:mb-6"
             >
-              <Award className="mx-auto h-20 w-20 text-white" />
+              <Award className="mx-auto h-16 w-16 sm:h-20 sm:w-20 text-white" />
             </motion.div>
-            <h2 className="text-3xl font-bold mb-6 text-white">Interview Complete!</h2>
-            <p className="text-white/90 text-lg leading-relaxed mb-6">{closingMessage}</p>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-white">Interview Complete!</h2>
+            <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-6">{closingMessage}</p>
             {uploadingRecording ? (
               <div className="text-center">
                 <div className="w-8 h-8 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-3" />
@@ -549,22 +549,22 @@ export default function Interview() {
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="bg-black/20 backdrop-blur-md border-b border-white/10 p-4"
+        className="bg-black/20 backdrop-blur-md border-b border-white/10 p-3 sm:p-4"
       >
-        <div className="w-full max-w-[1760px] mx-auto flex flex-wrap justify-between items-center gap-3 px-2 sm:px-5">
-          <div className="flex items-center space-x-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600" />
-              <span className="text-xl font-bold bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
+        <div className="w-full max-w-[1760px] mx-auto flex flex-wrap justify-between items-center gap-3 px-1 sm:px-5">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 min-w-0">
+            <div className="flex items-center space-x-2 shrink-0">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600" />
+              <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
                 PrepVerse
               </span>
             </div>
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-white/80">
-                <Clock className="h-4 w-4" />
-                <span className="font-mono text-lg">{formatTime(timeLeft)}</span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+              <div className="flex items-center space-x-1.5 sm:space-x-2 text-white/80">
+                <Clock className="h-4 w-4 shrink-0" />
+                <span className="font-mono text-sm sm:text-lg">{formatTime(timeLeft)}</span>
               </div>
-              <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
+              <Badge variant="secondary" className="bg-white/10 text-white border-white/20 text-xs">
                 Question {(interview?.currentQuestionIndex ?? 0) + 1} of 10
               </Badge>
               {/* Recording Timer */}
@@ -572,32 +572,34 @@ export default function Interview() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center space-x-2 bg-red-500/20 border border-red-400/30 text-red-300 px-3 py-1.5 rounded-full"
+                  className="flex items-center space-x-1.5 bg-red-500/20 border border-red-400/30 text-red-300 px-2.5 py-1 rounded-full"
                 >
                   <motion.div
                     animate={{ scale: [1, 1.3, 1] }}
                     transition={{ repeat: Infinity, duration: 1.5 }}
-                    className="w-2.5 h-2.5 bg-red-500 rounded-full"
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-red-500 rounded-full"
                   />
-                  <span className="font-mono text-sm font-semibold">REC {formatRecordingTime(recordingTime)}</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold">REC {formatRecordingTime(recordingTime)}</span>
                 </motion.div>
               )}
             </div>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
             <Button
+              size="sm"
               disabled
               variant={isRecording ? "destructive" : "default"}
-              className={`transition-all duration-300 ${isRecording ? 'bg-red-500 shadow-lg shadow-red-500/25' : 'bg-slate-500 shadow-lg shadow-slate-500/25'}`}
+              className={`transition-all duration-300 sm:h-10 sm:px-4 ${isRecording ? 'bg-red-500 shadow-lg shadow-red-500/25' : 'bg-slate-500 shadow-lg shadow-slate-500/25'}`}
             >
-              <Video className="mr-2 h-4 w-4" />
+              <Video className="mr-1.5 sm:mr-2 h-4 w-4" />
               {isRecording ? 'Auto Recording' : 'Recording Off'}
             </Button>
             <Button
+              size="sm"
               onClick={handleEndInterview}
               disabled={endingInterview}
               variant="outline"
-              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20 sm:h-10 sm:px-4"
             >
               {endingInterview ? 'Ending...' : 'End Interview'}
             </Button>
@@ -605,17 +607,17 @@ export default function Interview() {
         </div>
       </motion.header>
 
-      <div className="w-full max-w-[1760px] mx-auto px-3 sm:px-5 lg:px-7 py-5 lg:py-7">
+      <div className="w-full max-w-[1760px] mx-auto px-3 sm:px-5 lg:px-7 py-4 sm:py-5 lg:py-7">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-4 lg:gap-6 items-start">
           {/* Left Panel - AI Interaction */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             className="space-y-6 min-w-0"
           >
             {/* AI Avatar & Question */}
             <Card className="bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl">
-              <CardContent className="p-5 sm:p-6 lg:p-7 flex flex-col">
+              <CardContent className="p-4 sm:p-6 lg:p-7 flex flex-col">
                 {/* AI Avatar */}
                 <div className="flex items-center justify-center mb-5">
                   <motion.div
@@ -652,12 +654,12 @@ export default function Interview() {
                     exit={{ opacity: 0, y: -20 }}
                     className="flex flex-col"
                   >
-                    <div className="bg-white/10 rounded-2xl p-5 sm:p-6 border border-white/20 mb-6">
+                    <div className="bg-white/10 rounded-2xl p-4 sm:p-6 border border-white/20 mb-6">
                       <div className="flex items-start space-x-3 mb-4">
-                        <MessageCircle className="h-6 w-6 text-blue-400 mt-1 flex-shrink-0" />
+                        <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6 text-blue-400 mt-1 flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <div>
-                            <p className="text-white text-lg leading-relaxed mb-4 whitespace-pre-wrap">
+                            <p className="text-white text-base sm:text-lg leading-relaxed mb-4 whitespace-pre-wrap break-words">
                               {currentQuestion?.question}
                             </p>
                           </div>
@@ -767,13 +769,13 @@ export default function Interview() {
 
           {/* Right Panel - User Video & Controls */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6 min-w-0"
           >
             {/* User Video */}
             <Card className="bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl">
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                     <Video className="h-5 w-5" />
